@@ -9,6 +9,6 @@ Before you continue using our website we advise you to read our [Privacy policy]
 ## 3 Payments
 We don't accept any payments, all our products are free for end users.
 
-## 4 Applicable Law
+## 4 Applicable law
 By visiting this website, you agree that the laws of the United States, without regard to principles of conflict laws, will govern these terms of service, or any dispute of any sort that might come between Play ID and you, or its business partners and associates.
 
