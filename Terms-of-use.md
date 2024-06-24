@@ -1,7 +1,7 @@
 "Terms of use" regulate the relationship between "us" (Play ID developed by Hippo Games) and end "users".
 
 ## 1 Conditions of use
-"Play ID" (https://playid.org) is a free service that provides apps and games with the following game services: Authentication, Remote Config, Cloud Saves, Analytics, Leaderboards and Achievements.
+"Play ID" is a free service that provides apps and games with the following game services: Authentication, Remote Config, Cloud Saves, Analytics, Leaderboards and Achievements. Our service is hosted in United States and has the following URL: https://playid.org.
 
 ## 2 Privacy policy
 Before you continue using our website we advise you to read our [Privacy policy](https://github.com/hippogamesunity/PlayID/wiki/Privacy-policy). It will help you better understand our practices.
