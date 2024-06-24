@@ -4,7 +4,7 @@
 "Play ID" (https://playid.org) is a free service that provides apps and games with the following game services: Authentication, Remote Config, Cloud Saves, Analytics, Leaderboards and Achievements.
 
 ## 2 Privacy policy
-Before you continue using our website we advise you to read our privacy policy [Privacy policy](https://github.com/hippogamesunity/PlayID/wiki/Privacy-policy). It will help you better understand our practices.
+Before you continue using our website we advise you to read our [Privacy policy](https://github.com/hippogamesunity/PlayID/wiki/Privacy-policy). It will help you better understand our practices.
 
 ## 3 Payments
 We don't accept any payments, all our products are free for end users.
