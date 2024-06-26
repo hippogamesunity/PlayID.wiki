@@ -1,2 +1,2 @@
 ### The name 'Registry' does not exist in the current context
-Set `Other Settings > Api Compatibility Level = .NET Framework` as described in [Settings for Windows](https://github.com/hippogamesunity/PlayID/wiki/Settings-for-Windows)
+Set `Other Settings > Api Compatibility Level = .NET Framework` as described in [Settings for Windows](https://github.com/hippogamesunity/PlayID/wiki/Settings-for-Windows).
