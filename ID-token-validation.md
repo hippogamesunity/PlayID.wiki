@@ -22,7 +22,7 @@ Play ID Tokens contain the following fields in JWT header (known as claims):
 ### Payload
 Play ID Tokens may contain the following fields in JWT payload (known as claims):
 | Claim | Description |
-| :--- | :--- | :--- |
+| :--- | :--- |
 | iss | The Issuer Identifier for the Issuer of the response. Always https://playid.org for Play ID tokens. |
 | aud | The audience that this ID token is intended for. It must be the same as Client ID of your application. |
 | sub | An identifier for the user, unique among all Google accounts and never reused. |
