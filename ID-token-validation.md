@@ -45,5 +45,5 @@ If you want to implement ID token validation on your backend, you can use C# cod
 ```csharp
 var jwt = new JWT(idToken);
 
-jwt.ValidateSignature(xlientId)
+jwt.ValidateSignature(clientId)
 ```
