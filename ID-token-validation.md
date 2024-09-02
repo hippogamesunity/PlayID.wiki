@@ -47,3 +47,6 @@ var jwt = new JWT(idToken);
 
 jwt.ValidateSignature(clientId)
 ```
+
+### Notes
+An ID token is returned as a part of `TokenResponse` when calling `Signin`. It will not be returned when requesting user information or refreshing access tokens.
