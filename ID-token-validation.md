@@ -43,7 +43,7 @@ Validation of an ID token requires several steps:
 
 If you want to implement ID token validation on your backend, you can use C# code samples from our asset. Just explore `JWT.cs` class.
 ```csharp
-var jwt = new JWT(user.TokenResponse.IdToken);
+var jwt = new JWT(idToken);
 
-jwt.ValidateSignature(PlayIdServices.Instance.Auth.SavedUser.ClientId)
+jwt.ValidateSignature(xlientId)
 ```
