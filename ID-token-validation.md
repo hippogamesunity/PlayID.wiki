@@ -13,25 +13,25 @@ You can use [JWT.io](https://jwt.io/) to decode and validate ID Tokens. Please n
 
 ### Header
 Play ID Tokens contain the following fields in JWT header (known as claims):
-| Claim | Provided| ADescription |
-| :--- | :--- | :--- |
-| alg | Always |  Signing algorithm. Always RS256 (RSA-SHA256). |
-| kid | Always  | Public key ID. |
-| typ| Always | Type. Always `JWT`. |
+| Claim | ADescription |
+| :--- | :--- |
+| alg | Signing algorithm. Always RS256 (RSA-SHA256). |
+| kid | Public key ID. |
+| typ| Type. Always `JWT`. |
 
 ### Payload
 Play ID Tokens may contain the following fields in JWT payload (known as claims):
-| Claim | Provided| ADescription |
+| Claim | Description |
 | :--- | :--- | :--- |
-| iss | Always | The Issuer Identifier for the Issuer of the response. Always https://playid.org for Play ID tokens. |
-| aud | Always  | The audience that this ID token is intended for. It must be the same as Client ID of your application. |
-| sub | Always | An identifier for the user, unique among all Google accounts and never reused. |
-| name | Always | The user's full name, in a displayable form. |
-| email | Always | The user's email address. For some platforms (X, Telegram), `@username` may be present instead of email. |
-| plat | Always | Platforms linked with the user account. Has integer value that represents an enumeration can be treated as a bit field (refer to `Platform` enum). |
-| iat | Always | The time the ID token was issued. Represented in Unix time (integer seconds). |
-| exp | Always | Expiration time on or after which the ID token must not be accepted. Represented in Unix time (integer seconds). |
-| state | Always | An unique string originally used for OAuth request. |
+| iss | The Issuer Identifier for the Issuer of the response. Always https://playid.org for Play ID tokens. |
+| aud | The audience that this ID token is intended for. It must be the same as Client ID of your application. |
+| sub | An identifier for the user, unique among all Google accounts and never reused. |
+| name | The user's full name, in a displayable form. |
+| email | The user's email address. For some platforms (X, Telegram), `@username` may be present instead of email. |
+| plat | Platforms linked with the user account. Has integer value that represents an enumeration can be treated as a bit field (refer to `Platform` enum). |
+| iat | The time the ID token was issued. Represented in Unix time (integer seconds). |
+| exp | Expiration time on or after which the ID token must not be accepted. Represented in Unix time (integer seconds). |
+| state | An unique string originally used for OAuth request. |
 
 ### Signature
 Validation of an ID token requires several steps:
