@@ -20,14 +20,14 @@ void OnSignIn(bool success, string error, User user)
 async void OnGetIdToken(bool success, string error, string idToken)
 {
     if (!success) { Debug.Log(error); return; }
+
+    var authService = Unity.Services.Authentication.AuthenticationService.Instance;
     
-	var authService = Unity.Services.Authentication.AuthenticationService.Instance;
+    if (authService.IsSignedIn) authService.SignOut();
 
-	if (authService.IsSignedIn) authService.SignOut();
+    await authService.SignInWithGoogleAsync(idToken);
 
-	await authService.SignInWithGoogleAsync(idToken);
-
-	Output.text = authService.IsAuthorized ? $"Player ID: {authService.PlayerInfo.Id}!" : "Unable to authorize.";
+    Output.text = authService.IsAuthorized ? $"Player ID: {authService.PlayerInfo.Id}!" : "Unable to authorize.";
 }
 ```
 
@@ -56,13 +56,13 @@ async void OnGetIdToken(bool success, string error, string idToken)
 {
     if (!success) { Debug.Log(error); return; }
     
-	await Unity.Services.Core.UnityServices.InitializeAsync();
+    await Unity.Services.Core.UnityServices.InitializeAsync();
 
-	var authService = Unity.Services.Authentication.AuthenticationService.Instance;
+    var authService = Unity.Services.Authentication.AuthenticationService.Instance;
 
-	if (authService.IsSignedIn) authService.SignOut();
+    if (authService.IsSignedIn) authService.SignOut();
 
-	await authService.SignInWithAppleAsync(idToken);
+    await authService.SignInWithAppleAsync(idToken);
 }
 ```
 
