@@ -1,5 +1,5 @@
 ## Initialize
-To start using Play ID, use `PlayIdServices.Instance` singleton. Alternatively, you can create an instance of `PlayIdServices` manually. The constructor will load `AuthSettings` from Resources.
+To start using Play ID, use `PlayIdServices.Instance` singleton. Alternatively, you can create an instance of `PlayIdServices` manually. The constructor will load `AuthSettings` (Scriptable Object) from Resources.
 
 #### Examples
 ```csharp
