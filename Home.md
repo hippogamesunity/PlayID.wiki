@@ -41,7 +41,9 @@ Data size limit is 4096 bytes (1 record per 1 user per 1 app). Not designed for 
 ## Analytics, Achievements
 Under development.
 
-## Integration with other services
+## More
+- [Setup steps](https://github.com/hippogamesunity/PlayID/wiki/Setup-steps)
+- [API reference](https://github.com/hippogamesunity/PlayID/wiki/API-reference)
 - [Integration with Unity Authentication Service](https://github.com/hippogamesunity/PlayID/wiki/Integration-with-Unity-Authentication-Service)
 
 ## For users (players)
