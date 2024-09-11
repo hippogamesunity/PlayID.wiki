@@ -56,7 +56,7 @@ jwt.ValidateSignature(PlayIdServices.Instance.Auth.SavedUser.ClientId);
 ```
 
 ## Access token
-Play ID `access token` is returned as a part of `TokenResponse` instance (`TokenResponse.AccessToken`). It's requred to make calls to Play ID API with `Bearer Authorization`. By default, `access token` is valid for 7200 seconds.
+Play ID `access token` is returned as a part of `TokenResponse` instance (`TokenResponse.AccessToken`). It's required to make calls to Play ID API with `Bearer Authorization`. By default, `access token` is valid for 7200 seconds.
 
 #### Examples
 ```csharp
