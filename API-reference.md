@@ -97,7 +97,9 @@ public void Link(Action<bool, string, UserInfo> callback, Platform platforms = P
 ```
 #### Examples
 ```csharp
-PlayIdServices.Instance.Auth.Link(OnLinkPlatform);            
+PlayIdServices.Instance.Auth.Link(OnLinkPlatform);    
+// or
+PlayIdServices.Instance.Auth.Link(OnLinkPlatform, Platform.Facebook);             
 
 void OnLinkPlatform(bool success, string error, User user)
 {
@@ -202,16 +204,15 @@ void OnLoadRemoteConfig(bool success, string error, string remoteConfig)
 ```
 
 ## Internal data
-In rare cases you may want to receive platform specific data with `Internals` service available for authorized users (`user.Internals`). For example, you can get user info JSON originally returned by Google or ID tokens / JWT (don't confuse it with Play ID tokens).
+In rare cases you may want to receive platform specific data with `Internals` service available for authorized users (`user.Internals`). For example, you can get user info JSON originally returned by Google or ID tokens / JWT (don't confuse it with Play ID tokens). To use this API, the user should be signed in and have a valid access token.
+- if the user is not authorized, perform sign-in and specify the target platform with `PlayIdServices.Instance.Auth.SignIn(OnSignIn, platforms: Platform.[PLATFORM])`)
+- if the user is authorized, ensure that it has the target platform `user.UserInfo.Platforms.HasFlag(Platform.[PLATFORM])`
+- ensure that Play ID access token is NOT expired `user.TokenResponse.Expired` (otherwise, call `user.RefreshAccessToken`)
+
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
 | RequestUserInfoForPlatform | Platform platform, Action<bool, string, string> callback | Returns original user info for the selected platform. It may contain additional information about the user. |
 | RequestIdTokenForPlatform | Platform platform, bool refresh, Action<bool, string, string> callback | Returns an original ID token (JWT) for the selected platform. For Google and Apple only: if ID token is expired and `refresh` is TRUE, it will be refreshed automatically. |
-
-To use this API:
-- if the user is not authorized, perform sign-in and specify the target platform (`PlayIdServices.Instance.Auth.SignIn(OnSignIn, platforms: Platform.Google)`);
-- if the user is authorized, ensure that it has the target platform `user.UserInfo.Platforms.HasFlag(Platform.Google)`;
-- ensure that Play ID access token is NOT expired `user.TokenResponse.Expired` (otherwise, call `user.RefreshAccessToken`);
 
 #### Examples
 ```csharp
