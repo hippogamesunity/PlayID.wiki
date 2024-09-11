@@ -9,14 +9,14 @@ var playIdServices = new PlayIdServices();
 ```
 
 ## Sign-in
-If the user is not signed in, it will be redirected to [Play ID sign-in page](https://playid.org/auth) using a default system browser. If the user was previously signed in, an instance of `User` will be returned (the access token will be refreshed automatically if expired).
+If the user is not signed in, it will be redirected to [Play ID Sign-In](https://playid.org/auth) page using a default system browser. If the user was previously signed in, an instance of `User` will be returned (the access token will be refreshed automatically if expired).
 ```csharp
 public void SignIn(Action<bool, string, User> callback, Platform platforms = Platform.Any, bool caching = true)
 ```
 
 #### Arguments
 - `callback` returns `success`, `error` and `user`.
-- `platforms` specifies platforms available on [Play ID sign-in page](https://playid.org/auth) (e.g. Google, Apple). When the only platform is set, the user is redirected directly to the platform sign-in page (Play ID platform selection is skipped). `Platform` enumeration has `[Flags]` attribute and can be treated as a bit field (that is, a set of flags).
+- `platforms` specifies platforms available on [Play ID Sign-In](https://playid.org/auth) page (e.g. Google, Apple). When the only platform is set, the user is redirected directly to the platform sign-in page (Play ID platform selection is skipped). `Platform` enumeration has `[Flags]` attribute and can be treated as a bit field (that is, a set of flags).
 - `caching` specifies if a previous sign-in result should be returned (if exists) without requesting new user data. If the access token is expired, it will be refreshed automatically anyway.
 
 #### Examples
