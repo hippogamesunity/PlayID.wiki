@@ -119,10 +119,29 @@ Users can delete their accounts by visiting https://playid.org/auth/delete. This
 Application.OpenURL("https://playid.org/auth/delete");
 ```
 
+## Remote Config
+To use this API, you should create app configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
+`RemoteConfig` instance is available as a part of `PlayIdServices` instance (`PlayIdServices.Instance.RemoteConfig`).
+- Max app configuration size is 1024 bytes
+- Users don't need to be authorized to get app configuration
+
+| Method | Arguments | Description |
+| :--- | :--- | :--- |
+| Load | Action<bool, string, string> callback | Loads remote configuration. |
+
+#### Examples
+```csharp
+PlayIdServices.Instance.RemoteConfig.Load(OnLoadRemoteConfig);
+
+void OnLoadRemoteConfig(bool success, string error, string remoteConfig)
+{
+    Output.text = success ? remoteConfig : error;
+}
+```
+
 ## Cloud Saves
-To use this API, the user should be signed in and have a valid access token. Data size limit is 4096 bytes (1 record per 1 user per 1 app).
-When the user performs `SignIn`, `CloudSaves` instance becomes available as a part of `User` instance (`user.CloudSaves`).
-Alternatively, you can create a new instance of `CloudSaves` and passing a valid access token to its' constructor (available as `PlayIdServices.Instance.SavedUser.TokenResponse.AccessToken`).
+To use this API, the user should be signed in and have a valid access token. When the user performs `SignIn`, `CloudSaves` instance becomes available as a part of `User` instance (`user.CloudSaves`). Alternatively, you can create a new instance of `CloudSaves` and pass a valid access token to the constructor (available as `PlayIdServices.Instance.SavedUser.TokenResponse.AccessToken`).
+- Max could saves size is 4096 bytes (1 record per 1 user per 1 app)
 
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
@@ -182,24 +201,6 @@ user.Leaderboards.LoadScores_("gold", 10, 90, scope, OnLoadScores);
 void OnLoadScores(bool success, string error, List<Score> scores)
 {
     Output.text = success ? string.Join('\n', scores.Select(i => $"#{i.Position} - {i.UserName} - {i.Value}")) : error;
-}
-```
-
-## Remote Config
-To use this API, you should create app configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
-`RemoteConfig` instance is available as a part of `PlayIdServices` instance (`PlayIdServices.Instance.RemoteConfig`). Max app configuration size is 1024 bytes.
-
-| Method | Arguments | Description |
-| :--- | :--- | :--- |
-| Load | Action<bool, string, string> callback | Loads remote configuration. |
-
-#### Examples
-```csharp
-PlayIdServices.Instance.RemoteConfig.Load(OnLoadRemoteConfig);
-
-void OnLoadRemoteConfig(bool success, string error, string remoteConfig)
-{
-    Output.text = success ? remoteConfig : error;
 }
 ```
 
