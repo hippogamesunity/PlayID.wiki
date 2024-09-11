@@ -1,4 +1,4 @@
-### Initialize
+## Initialize
 To start using Play ID, use `PlayIdServices.Instance` singleton. Alternatively, you can create an instance of `PlayIdServices` manually. The constructor will load `AuthSettings` from Resources.
 
 #### Examples
@@ -8,7 +8,7 @@ var playIdServices = PlayIdServices.Instance;
 var playIdServices = new PlayIdServices();
 ```
 
-### Sign-in
+## Sign-in
 If the user is not signed in, it will be redirected to [Play ID sign-in page](https://playid.org/auth) using a default system browser. If the user was previously signed in, an instance of `User` will be returned (the access token will be refreshed automatically if expired).
 ```csharp
 public void SignIn(Action<bool, string, User> callback, Platform platforms = Platform.Any, bool caching = true)
@@ -33,7 +33,18 @@ private void OnSignIn(bool success, string error, User user)
 }
 ```
 
-### ID token validation
+## Sign-out
+When the user performs sign-out, `PlayIdServices.Instance.SavedUser` will be deleted. Optionally, you can set `revokeAccessToken` to revoke `access token`.
+```csharp
+public void SignOut(bool revokeAccessToken)
+```
+
+#### Examples
+```csharp
+PlayIdServices.Instance.Auth.SignOut(revokeAccessToken: true);
+```
+
+## ID token validation
 `ID token` (JWT) is returned as a part of `TokenResponse`. Please refer to [ID token validation](https://github.com/hippogamesunity/PlayID/wiki/ID-token-validation) section.
 
 #### Examples
@@ -43,7 +54,7 @@ var jwt = new JWT(user.TokenResponse.IdToken);
 jwt.ValidateSignature(PlayIdServices.Instance.Auth.SavedUser.ClientId);
 ```
 
-### Access token
+## Access token
 Play ID `access token` is returned as a part of `TokenResponse`. It's requred to make calls to Play ID API with `Bearer Authorization`. By default, `access token` is valid for 7200 seconds.
 
 #### Examples
@@ -51,7 +62,7 @@ Play ID `access token` is returned as a part of `TokenResponse`. It's requred to
 var accessToken = user.TokenResponse.AccessToken;
 ```
 
-### Refresh access token
+## Refresh access token
 When Play ID `access token` is expired, you can refresh it with `refresh token`.
 ```csharp
 public void RefreshAccessToken(Action<bool, string, TokenResponse> callback)
@@ -66,49 +77,20 @@ void OnRefreshAccessToken(bool success, string error, TokenResponse tokenRespons
 }
 ```
 
-### Revoke access token
-When Play ID `access token` is no longer needed, you can revoke it.
+## Revoke access token
+When Play ID `access token` is no longer needed, you can revoke it. `PlayIdServices.Instance.SavedUser` will be kept in this case.
+
 ```csharp
-public void SignOut(bool revokeAccessToken) // PlayIdServices.Instance.SavedUser will be deleted.
-public void RevokeAccessToken(string accessToken) // PlayIdServices.Instance.SavedUser will be kept.
+public void RevokeAccessToken(string accessToken)
 ```
+
 #### Examples
 ```csharp
 PlayIdServices.Instance.Auth.SignOut(revokeAccessToken: true);
 PlayIdServices.Instance.Auth.RevokeAccessToken(PlayIdServices.Instance.Auth.SavedUser.TokenResponse.AccessToken);
 ```
 
-### Internal data
-In rare cases you may want to receive platform specific data with `Internals` service available for authorized users (`user.Internals`). For example, you can get user info JSON originally returned by Google or ID tokens / JWT (don't confuse it with Play ID tokens).
-| Method | Arguments | Description |
-| :--- | :--- | :--- |
-| RequestUserInfoForPlatform | Platform platform, Action<bool, string, string> callback | Returns original user info for the selected platform. It may contain additional information about the user. |
-| RequestIdTokenForPlatform | Platform platform, bool refresh, Action<bool, string, string> callback | Returns an original ID token (JWT) for the selected platform. For Google and Apple only: if ID token is expired and `refresh` is TRUE, it will be refreshed automatically. |
-
-Before these calls:
-- ensure that user is signed in with Play ID by checking `PlayIdServices.Instance.Auth.SavedUser != null`;
-- ensure that user is authorized on the selected platform with `play.IdAuth.SavedUser.UserInfo.Platforms.HasFlag(Platform.Google)`;
-- check if Play ID access token is expired `PlayIdServices.Instance.Auth.SavedUser.TokenResponse.Expired`;
-- if Play ID access token is expired, call `PlayIdServices.Instance.Auth.RefreshAccessToken`;
-#### Examples
-```csharp
-// Ensure that the user is signed in with the selected platform and the access token is not expired.
-user.Internals.RequestUserInfoForPlatform(Platform.Google, OnGetUserInfo);
-
-void OnGetUserInfo(bool success, string error, string userInfo)
-{
-    Debug.Log(success ? userInfo : error);
-}
-
-user.Internals.RequestIdTokenForPlatform(Platform.Apple, OnGetIdToken);
-
-void OnGetIdToken(bool success, string error, string idToken)
-{
-    Debug.Log(success ? idToken : error);
-}
-```
-
-### Linking accounts
+## Linking accounts
 You can link multiple accounts to one user. For example, if the user is already signed in with Google, you may also want to link his Apple of Facebook account. To do this, you can navigate users to the sign-in screen. Platforms where the user is already signed in will be hidden. Optionally, you can specify which platforms will be available for linking.
 ```csharp
 public void Link(Action<bool, string, UserInfo> callback, Platform platforms = Platform.Any)
@@ -123,19 +105,19 @@ void OnLinkPlatform(bool success, string error, User user)
 }
 ```
 
-### Uninking accounts
+## Uninking accounts
 You can unlink a platform account from a user. For example, if the user is already signed in with both Google and Apple, and you want to unlink his Apple account.
 ```csharp
 public void Unlink(Action<bool, string, User> callback, Platform platform)
 ```
 
-### Account deletion
+## Account deletion
 Users can delete their accounts by visiting https://playid.org/auth/delete. This will result complete Play ID account deletion including all data related to other apps: linked accounts, saved games, leaderboards, achievements. You can make a button inside your app that will execute the following code:
 ```csharp
 Application.OpenURL("https://playid.org/auth/delete");
 ```
 
-### Cloud Saves
+## Cloud Saves
 To use this API, the user should be signed in and have a valid access token. Data size limit is 4096 bytes (1 record per 1 user per 1 app).
 When the user performs `SignIn`, `CloudSaves` instance becomes available as a part of `User` object and is accessible with `user.CloudSaves`.
 Alternatively, you can create a new instance of `CloudSaves` and passing a valid access token to its' constructor (available as `PlayIdServices.Instance.SavedUser.TokenResponse.AccessToken`).
@@ -168,7 +150,7 @@ void OnLoad(bool success, string error, string data)
 }
 ```
 
-### Leaderboards
+## Leaderboards
 To start using this API, you should create leaderboards. Just open your `AppSettings` (Scriptable Object), set `Leaderboards` (max 8 IDs) and press `Save`.
 To report scores, users should be authorized. `Leaderboards` instance is available as a part of `User` object and is accessible with `user.Leaderboards`.
 The are 2 ways to load scores:
@@ -201,7 +183,7 @@ void OnLoadScores(bool success, string error, List<Score> scores)
 }
 ```
 
-### Remote Config
+## Remote Config
 To start using this API, you should create configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
 `RemoteConfig` instance is available as a part of `PlayIdServices` instance.
 
@@ -216,5 +198,35 @@ PlayIdServices.Instance.RemoteConfig.Load(OnLoadRemoteConfig);
 void OnLoadRemoteConfig(bool success, string error, string remoteConfig)
 {
     Output.text = success ? remoteConfig : error;
+}
+```
+
+## Internal data
+In rare cases you may want to receive platform specific data with `Internals` service available for authorized users (`user.Internals`). For example, you can get user info JSON originally returned by Google or ID tokens / JWT (don't confuse it with Play ID tokens).
+| Method | Arguments | Description |
+| :--- | :--- | :--- |
+| RequestUserInfoForPlatform | Platform platform, Action<bool, string, string> callback | Returns original user info for the selected platform. It may contain additional information about the user. |
+| RequestIdTokenForPlatform | Platform platform, bool refresh, Action<bool, string, string> callback | Returns an original ID token (JWT) for the selected platform. For Google and Apple only: if ID token is expired and `refresh` is TRUE, it will be refreshed automatically. |
+
+Before these calls:
+- ensure that user is signed in with Play ID by checking `PlayIdServices.Instance.Auth.SavedUser != null`;
+- ensure that user is authorized on the selected platform with `play.IdAuth.SavedUser.UserInfo.Platforms.HasFlag(Platform.Google)`;
+- check if Play ID access token is expired `PlayIdServices.Instance.Auth.SavedUser.TokenResponse.Expired`;
+- if Play ID access token is expired, call `PlayIdServices.Instance.Auth.RefreshAccessToken`;
+#### Examples
+```csharp
+// Ensure that the user is signed in with the selected platform and the access token is not expired.
+user.Internals.RequestUserInfoForPlatform(Platform.Google, OnGetUserInfo);
+
+void OnGetUserInfo(bool success, string error, string userInfo)
+{
+    Debug.Log(success ? userInfo : error);
+}
+
+user.Internals.RequestIdTokenForPlatform(Platform.Apple, OnGetIdToken);
+
+void OnGetIdToken(bool success, string error, string idToken)
+{
+    Debug.Log(success ? idToken : error);
 }
 ```
