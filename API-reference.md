@@ -184,8 +184,8 @@ void OnLoadScores(bool success, string error, List<Score> scores)
 ```
 
 ## Remote Config
-To use this API, you should create configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
-`RemoteConfig` instance is available as a part of `PlayIdServices` instance (`PlayIdServices.Instance.RemoteConfig`).
+To use this API, you should create app configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
+`RemoteConfig` instance is available as a part of `PlayIdServices` instance (`PlayIdServices.Instance.RemoteConfig`). Max app configuration size is 1024 bytes.
 
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
@@ -208,11 +208,11 @@ In rare cases you may want to receive platform specific data with `Internals` se
 | RequestUserInfoForPlatform | Platform platform, Action<bool, string, string> callback | Returns original user info for the selected platform. It may contain additional information about the user. |
 | RequestIdTokenForPlatform | Platform platform, bool refresh, Action<bool, string, string> callback | Returns an original ID token (JWT) for the selected platform. For Google and Apple only: if ID token is expired and `refresh` is TRUE, it will be refreshed automatically. |
 
-Before these calls:
-- ensure that user is signed in with Play ID by checking `PlayIdServices.Instance.Auth.SavedUser != null`;
-- ensure that user is authorized on the selected platform with `play.IdAuth.SavedUser.UserInfo.Platforms.HasFlag(Platform.Google)`;
-- check if Play ID access token is expired `PlayIdServices.Instance.Auth.SavedUser.TokenResponse.Expired`;
-- if Play ID access token is expired, call `PlayIdServices.Instance.Auth.RefreshAccessToken`;
+To use this API:
+- if the user is not authorized, perform sign-in and specify the target platform (`PlayIdServices.Instance.Auth.SignIn(OnSignIn, platforms: Platform.Google)`);
+- if the user is authorized, ensure that it has the target platform `user.UserInfo.Platforms.HasFlag(Platform.Google)`;
+- ensure that Play ID access token is NOT expired `user.TokenResponse.Expired` (otherwise, call `user.RefreshAccessToken`);
+
 #### Examples
 ```csharp
 // Ensure that the user is signed in with the selected platform and the access token is not expired.
