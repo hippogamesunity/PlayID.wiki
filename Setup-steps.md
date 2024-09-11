@@ -9,7 +9,8 @@
 4. Return to Unity and open `PlayId/AppSettings` (Scriptable Object)
    - Set `Secret Key` and `Client Id`
    - Clear `RedirectUriWhitelist` and add `[REDIRECT_URI_SCHEME]://oauth2/playid` to `RedirectUriWhitelist` (for example: `myapp://oauth2/playid`)
-   - Set `Name`, `Icon` and `RemoteConfig` (optional)
+   - Set `Name` and `Icon`
+   - Optionally, set `Remote Config` and `Leaderboards`
    - Press `Save`
 5. Open `PlayId/Resources/AuthSettings` scriptable object, set `Client Id` and `Redirect URI Scheme`
 6. Setup **Deep Linking**
