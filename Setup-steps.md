@@ -12,7 +12,7 @@
    - Set `Name` and `Icon`
    - Optionally, set `Remote Config` and `Leaderboards`
    - Press `Save`
-5. Open `PlayId/Resources/AuthSettings` scriptable object, set `Client Id` and `Redirect URI Scheme`
+5. Open `PlayId/Resources/AuthSettings` (Scriptable Object), set `Client Id` and `Redirect URI Scheme`
 6. Setup **Deep Linking**
    - For **Android**: add `<data android:scheme="[REDIRECT_URI_SCHEME]" />` at the end of `<intent-filter>` of your AndroidManifest.xml (for example: `<data android:scheme="myapp" />`).
    - For **iOS and macOS**: navigate to `Player Settings > Other > Configuration` and add your `Redirect URI Scheme` to `Supported URL schemes`. In Xcode, make sure that the URL scheme is added ([Register your URL scheme](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app#Register-your-URL-scheme)).
