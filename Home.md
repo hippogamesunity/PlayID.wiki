@@ -1,6 +1,9 @@
 # Play ID
 **Play ID** is a new social platform that empowers your apps with user Authentication, Remote Config, Cloud Saves, Analytics, Leaderboards and Achievements.
 
+## Unity plugin
+**Play ID Plugin for Unity** is available on [Unity Asset Store](http://u3d.as/3j37). It provides integration with our web service.
+
 ## Authentication
 **Play ID Authentication** is OAuth 2.0 web service for Unity. The main goal is to simplify user authentication to `1 call`, with no need to perform complicated setup for each platform. Just redirect users to the main sign-in screen where they can sign in with **Google**, **Apple**, **Facebook**, **X**, **Twitter**, **Telegram** and **Microsoft**. Your app will receive user data using **Deep Linking** (when possible) or with an additional web request.
 ### User data disclosure
@@ -38,9 +41,6 @@ Data size limit is 4096 bytes (1 record per 1 user per 1 app). Not designed for 
 
 ## Analytics, Achievements
 Under development.
-
-## Unity plugin
-**Play ID Plugin for Unity** is available on [Unity Asset Store](http://u3d.as/3j37). It provides integration with our web service.
 
 ## Setup steps
 1. Install the plugin using Unity Package Manager
