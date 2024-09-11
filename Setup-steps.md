@@ -6,7 +6,7 @@
    - If you're already a Play ID developer, your configuration will be displayed
    - If you need to register one more app, please email your request to `hippogamesunity@gmail.com`
 3. Come up with an unique `Redirect URI Scheme` that will be used to activate your app with **Deep Linking** (for example: `myapp`)
-4. Return to Unity and open `PlayId/AppSettings` scriptable object
+4. Return to Unity and open `PlayId/AppSettings` (Scriptable Object)
    - Set `Secret Key` and `Client Id`
    - Clear `RedirectUriWhitelist` and add `[REDIRECT_URI_SCHEME]://oauth2/playid` to `RedirectUriWhitelist` (for example: `myapp://oauth2/playid`)
    - Set `Name`, `Icon` and `RemoteConfig` (optional)
