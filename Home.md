@@ -1,4 +1,3 @@
-# Play ID
 **Play ID** is a new social platform that empowers your apps with user Authentication, Remote Config, Cloud Saves, Analytics, Leaderboards and Achievements.
 
 ## Unity plugin
