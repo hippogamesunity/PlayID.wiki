@@ -10,6 +10,7 @@ var playIdServices = new PlayIdServices();
 
 ## Sign-in
 If the user is not signed in, it will be redirected to [Play ID Sign-In](https://playid.org/auth) page using a default system browser. If the user was previously signed in, an instance of `User` will be returned (the access token will be refreshed automatically if expired).
+
 ```csharp
 public void SignIn(Action<bool, string, User> callback, Platform platforms = Platform.Any, bool caching = true)
 ```
@@ -127,7 +128,7 @@ To use this API, you should create app configuration. Just open your `AppSetting
 
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
-| Load | Action<bool, string, string> callback | Loads remote configuration. |
+| `Load` | Action<bool, string, string> `callback` | Loads remote configuration. |
 
 #### Examples
 ```csharp
@@ -145,10 +146,10 @@ To use this API, the user should be signed in and have a valid access token. Whe
 
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
-| Save | byte[] data, Action<bool, string> callback | Saves string `data` to cloud storage. |
-| Save | string data, Action<bool, string> callback | Saves byte[] `data` to cloud storage. |
-| Load | Action<bool, string, byte[]> callback | Loads byte[] `data` from cloud storage. |
-| Load | LoadString | Loads string `data` from cloud storage. |
+| `Save` | byte[] `data`, Action<bool, string> `callback` | Saves string `data` to cloud storage. |
+| `Save` | string `data`, Action<bool, string> `callback` | Saves byte[] `data` to cloud storage. |
+| `Load` | Action<bool, string, byte[]> `callback` | Loads byte[] `data` from cloud storage. |
+| `LoadString` | Action<bool, string, string> `callback` | Loads string `data` from cloud storage. |
 
 #### Examples
 ```csharp
@@ -180,9 +181,9 @@ The are 2 ways to load scores:
   
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
-| ReportScore | string leaderboardId, long score, Action<bool, string> callback | Reports leaderboard score. |
-| LoadScores_ | string leaderboardId, int top, int period, List<int> friends, Action<bool, string, List<Score>> callback | Returns `top` leaderboard scores for `period` days. You can force include `friends` even if they are not in `top`. |
-| LoadScores (static) | string leaderboardId, int top, int period, List<int> friends, Action<bool, string, List<Score>> callback | Returns `top` leaderboard scores for `period` days. `scope` is a list of users that should be guaranteed included to scores. Use this method if the user is not authorized. |
+| `ReportScore` | string `leaderboardId`, long `score`, Action<bool, string> `callback` | Reports leaderboard score. |
+| `LoadScores_` | string `leaderboardId`, int `top`, int `period`, List<int> `friends`, Action<bool, string, List<Score>> `callback` | Returns `top` leaderboard scores for `period` days. You can force include `friends` even if they are not in `top`. |
+| `LoadScores` (static) | string `leaderboardId`, int `top`, int `period`, List<int> `scope`, Action<bool, string, List<Score>> `callback` | Returns `top` leaderboard scores for `period` days. `scope` is a list of users that should be guaranteed included to scores. Use this method if the user is not authorized. |
 
 #### Examples
 ```csharp
@@ -212,8 +213,8 @@ In rare cases you may want to receive platform specific data with `Internals` se
 
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
-| RequestUserInfoForPlatform | Platform platform, Action<bool, string, string> callback | Returns original user info for the selected platform. It may contain additional information about the user. |
-| RequestIdTokenForPlatform | Platform platform, bool refresh, Action<bool, string, string> callback | Returns an original ID token (JWT) for the selected platform. For Google and Apple only: if ID token is expired and `refresh` is TRUE, it will be refreshed automatically. |
+| `RequestUserInfoForPlatform` | Platform `platform`, Action<bool, string, string> `callback` | Returns original user info for the selected platform. It may contain additional information about the user. |
+| `RequestIdTokenForPlatform` | Platform `platform`, bool `refresh`, Action<bool, string, string> `callback` | Returns an original ID token (JWT) for the selected platform. For Google and Apple only: if ID token is expired and `refresh` is TRUE, it will be refreshed automatically. |
 
 #### Examples
 ```csharp
