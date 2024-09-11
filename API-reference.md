@@ -45,7 +45,7 @@ PlayIdServices.Instance.Auth.SignOut(revokeAccessToken: true);
 ```
 
 ## ID token validation
-`ID token` (JWT) is returned as a part of `TokenResponse`. Please refer to [ID token validation](https://github.com/hippogamesunity/PlayID/wiki/ID-token-validation) section.
+`ID token` (JWT) is returned as a part of `TokenResponse` instance (`TokenResponse.IdToken`). Please refer to [ID token validation](https://github.com/hippogamesunity/PlayID/wiki/ID-token-validation) section.
 
 #### Examples
 ```csharp
@@ -55,7 +55,7 @@ jwt.ValidateSignature(PlayIdServices.Instance.Auth.SavedUser.ClientId);
 ```
 
 ## Access token
-Play ID `access token` is returned as a part of `TokenResponse`. It's requred to make calls to Play ID API with `Bearer Authorization`. By default, `access token` is valid for 7200 seconds.
+Play ID `access token` is returned as a part of `TokenResponse` instance (`TokenResponse.AccessToken`). It's requred to make calls to Play ID API with `Bearer Authorization`. By default, `access token` is valid for 7200 seconds.
 
 #### Examples
 ```csharp
@@ -119,7 +119,7 @@ Application.OpenURL("https://playid.org/auth/delete");
 
 ## Cloud Saves
 To use this API, the user should be signed in and have a valid access token. Data size limit is 4096 bytes (1 record per 1 user per 1 app).
-When the user performs `SignIn`, `CloudSaves` instance becomes available as a part of `User` object and is accessible with `user.CloudSaves`.
+When the user performs `SignIn`, `CloudSaves` instance becomes available as a part of `User` instance (`user.CloudSaves`).
 Alternatively, you can create a new instance of `CloudSaves` and passing a valid access token to its' constructor (available as `PlayIdServices.Instance.SavedUser.TokenResponse.AccessToken`).
 
 | Method | Arguments | Description |
@@ -151,8 +151,8 @@ void OnLoad(bool success, string error, string data)
 ```
 
 ## Leaderboards
-To start using this API, you should create leaderboards. Just open your `AppSettings` (Scriptable Object), set `Leaderboards` (max 8 IDs) and press `Save`.
-To report scores, users should be authorized. `Leaderboards` instance is available as a part of `User` object and is accessible with `user.Leaderboards`.
+To use this API, you should create leaderboards. Just open your `AppSettings` (Scriptable Object), set `Leaderboards` (max 8 IDs) and press `Save`.
+To report scores, users should be authorized. `Leaderboards` instance is available as a part of `User` instance (`user.Leaderboards`).
 The are 2 ways to load scores:
 - if the user is not authorized, you can call `Leaderboards.LoadScores` (static method)
 - if the user is authorized, you can call `user.Leaderboards.LoadScores_`
@@ -184,8 +184,8 @@ void OnLoadScores(bool success, string error, List<Score> scores)
 ```
 
 ## Remote Config
-To start using this API, you should create configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
-`RemoteConfig` instance is available as a part of `PlayIdServices` instance.
+To use this API, you should create configuration. Just open your `AppSettings` (Scriptable Object), set `Remote Config` and press `Save`.
+`RemoteConfig` instance is available as a part of `PlayIdServices` instance (`PlayIdServices.Instance.RemoteConfig`).
 
 | Method | Arguments | Description |
 | :--- | :--- | :--- |
