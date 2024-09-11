@@ -3,13 +3,13 @@ To start using Play ID, use `PlayIdServices.Instance` singleton. Alternatively, 
 
 #### Examples
 ```csharp
-var playIdServices = PlayIdServices.Instance;
+var playId = PlayIdServices.Instance;
 // or
-var playIdServices = new PlayIdServices();
+var playId = new PlayIdServices();
 ```
 
 ## Sign-in
-If the user is not signed in, it will be redirected to [Play ID Sign-In](https://playid.org/auth) page using a default system browser. If the user was previously signed in, an instance of `User` will be returned (the access token will be refreshed automatically if expired).
+If the user is not signed in, it will be redirected to [Play ID Sign-In](https://playid.org/auth) page using a default system browser. If the user was previously signed in, an instance of `User` will be returned (the access token will be refreshed automatically if expired). Later, you can also access the user with `PlayIdServices.Instance.Auth.SavedUser`. 
 
 ```csharp
 public void SignIn(Action<bool, string, User> callback, Platform platforms = Platform.Any, bool caching = true)
