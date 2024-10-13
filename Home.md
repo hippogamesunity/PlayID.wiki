@@ -4,15 +4,26 @@
 **Play ID Plugin for Unity** is available on [Unity Asset Store](http://u3d.as/3j37). It provides integration with our web service.
 
 ## Authentication
-**Play ID Authentication** is OAuth 2.0 web service for Unity. The main goal is to simplify user authentication to `1 call`, with no need to perform complicated setup for each platform. Just redirect users to [Play ID Sign-In](https://playid.org/auth) page where they can sign in with **Google**, **Apple**, **Facebook**, **X**, **Twitter**, **Telegram** and **Microsoft**. Your app will receive user data using **Deep Linking** (when possible) or with an additional web request.
+**Play ID Authentication** is OAuth 2.0 web service for Unity. The main goal is to simplify user authentication to `1 call`, with no need to perform complicated setup for each platform. Just redirect users to [Play ID Sign-In](https://playid.org/auth) page where they can sign in with:
+* **Google**
+* **Apple**
+* **Facebook**
+* **X**
+* **Twitter**
+* **Telegram**
+* **Microsoft**
+* **VK**
+* **Discord**
+
+Your app will receive user data using **Deep Linking** (when possible) or with an additional web request.
 ### User data disclosure
-| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | VK |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
-| Email | ⬤ | ⬤ | ⬤ | @ | @ | ⬤ | ⬤ |
-| Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ | ◍ |
-| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ |  |
-| ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |
+| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | VK | Discord |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
+| Email | ⬤ | ⬤ | ⬤ | @ | @ | ⬤ | ⬤ | ⬤ |
+| Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ | ◍ | ◍ |
+| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ | ◍ |  |
+| ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |  |
 
 @ - `username` is returned instead of `email`
 
