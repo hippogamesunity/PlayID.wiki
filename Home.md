@@ -20,9 +20,10 @@ Your app will receive user data using **Deep Linking** (when possible) or with a
 | Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | VK | Discord |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
-| Email | ⬤ | ⬤ | ⬤ | @ | @ | ⬤ | ⬤ | ⬤ |
+| Username |  |  |  | ⬤ | ⬤ |  |  | ⬤ |
+| Email | ⬤ | ⬤ | ⬤ |  |  | ⬤ | ⬤ | ⬤ |
 | Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ | ◍ | ◍ |
-| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ | ◍ |  |
+| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ | ◍ | ◍ |
 | ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |  |
 
 @ - `username` is returned instead of `email`
