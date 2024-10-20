@@ -1,4 +1,4 @@
-| Limits / Plan | FREE | STARTUP | SUCCESS | UNLIM |
+| Limits / Plan | FREE | START | PRO | ENTERPRISE |
 | --- | :---: | :---: | :---: | :---: |
 | Max users | 100 | 10.000 | 1.000.000 | - |
 
