@@ -1,6 +1,6 @@
 | Limits / Plan | FREE | PRO |
 | --- | :---: | :---: |
-| Max users | 1.000 | 1.000.000 |
+| Max users | Unlimited | 1.000.000 |
 | Price | Free | $49.90 |
 
 When creating a new Play ID developer account, the FREE plan is activated for your app. You can use the FREE plan for development and testing Play ID services.
