@@ -7,4 +7,3 @@ When creating a new Play ID developer account, the FREE plan is activated for yo
 
 To change your plan:
 - Purchase Play ID PRO on the Asset Store (unavailable)
-- Contact us directly by email hippogamesunity@gmail.com (currently, we can only accept Visa Direct transfers)
