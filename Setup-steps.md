@@ -8,7 +8,7 @@
 3. Come up with an unique `Redirect URI Scheme` that will be used to activate your app with **Deep Linking** (for example: `myapp`)
 4. Return to Unity and open `PlayId/AppSettings` (Scriptable Object)
    - Set `Secret Key` and `Client Id`
-   - Clear `RedirectUriWhitelist` and add `[YOUR_REDIRECT_URI_SCHEME]://oauth2/playid` to `RedirectUriWhitelist` (for example: `myapp://oauth2/playid`, **AVOID** uppercase and special letters for [YOUR_REDIRECT_URI_SCHEME])
+   - Clear `RedirectUriWhitelist` and add `[YOUR_REDIRECT_URI_SCHEME]://oauth2/playid` to `RedirectUriWhitelist` (for example: `myapp://oauth2/playid`, **AVOID** uppercase and special letters for `[YOUR_REDIRECT_URI_SCHEME]`)
    - Set `Name` and `Icon`
    - Optionally, set `Remote Config` and `Leaderboards`
    - Press `Save`
