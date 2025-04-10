@@ -1,7 +1,8 @@
 1. Install the plugin using Unity Package Manager
-2. Create a new developer account and a new app
-   - Visit [Register as Play ID developer](https://playid.org/auth/dev) and sign in
-   - When creating a new Play ID developer account, the FREE plan is activated for your app (please visit [Plans](https://github.com/hippogamesunity/PlayID/wiki/Plans) for more information)
+2. Create a new developer account and setup a new app
+   - Open `AppSettings` (Scriptable Object) from the asset root folder
+   - If you have `Invoice Number`, paste it to `Invoice Number` field. Otherwiser, leave it empty. Visit [Plans](https://github.com/hippogamesunity/PlayID/wiki/Plans) for more information.
+   - Press `Developer configuration` button and sign in, a new developer account will be created
    - Get `Secret Key` and `Client Id` from the output
    - If you're already a Play ID developer, your configuration will be displayed
    - If you need to register one more app, please email your request to `hippogamesunity@gmail.com`
