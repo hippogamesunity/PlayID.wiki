@@ -31,7 +31,7 @@
    - Prepare a FORM with the following fields: `secret_key` (use your secret key), `client_id` (use your cliend ID), `name` (the name of your app), `redirect` (the list of whitelisted redirect URIs, comma separated), `leaderboards` (leaderbord IDs, comma separated, can be empty), `remote_config` (a string value, can be empty)
    - `redirect` is a redirect URI from your website (for example, `https://website.com/oauth/redirect`), that will receive `state` and `token` with a GET request (it will be called like `https://website.com/oauth/redirect?state=STATE&token=TOKEN`)
    - [optional] to set the app icon, add `icon` field with base64 encoded image (PNG).
-   - submit the FORM
+   - submit the FORM to `https://playid.org/app`
 5. Authenticate users
    - Redirect the user to `https://playid.org/auth?client_id=CLIENT&state=STATE&device=DEVICE&redirect_uri=URI`, where `client_id` is your client ID, `state` is a random GUID (with the length of 32), `device` is the unique device hash (with the length of 32) and `redirect_uri` is the `redirect` URI from the previous step
    - After the user performs sign-in, it will be redirected to your website with `redirect_uri`
