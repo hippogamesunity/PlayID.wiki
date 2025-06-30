@@ -32,9 +32,9 @@
    - `redirect` is a redirect URI from your website (for example, `https://website.com/oauth/redirect`), that will receive `state` and `token` with a GET request (it will be called like `https://website.com/oauth/redirect?state=STATE&token=TOKEN`)
    - submit the FORM
 5. Authenticate users
-   - Redirect the user to `https://playid.org/auth?client_id=CLIENT&state=STATE&device=DEVICE&redirect_uri=URI`, where `client_id` is your client ID, `state` is a random GUID (with the length of 32), `device` is the unique device hash (with the length of 32) and `redirect_uri` is the redirect URI from step 4
+   - Redirect the user to `https://playid.org/auth?client_id=CLIENT&state=STATE&device=DEVICE&redirect_uri=URI`, where `client_id` is your client ID, `state` is a random GUID (with the length of 32), `device` is the unique device hash (with the length of 32) and `redirect_uri` is the `redirect` URI from the previous step
    - After the user performs sign-in, it will be redirected to your website (`redirect_uri`)
-   - Get `state` and `token` from the redirect URI
+   - Get `state` and `token` from the `redirect` URI
    - Validate `state` (it should be the same as in initial request)
 6. Request user info
    - Send a POST request to 'https://playid.org/info` with the `Bearer` header ("Authorization" = "Bearer TOKEN"), use `token` from the previous step
