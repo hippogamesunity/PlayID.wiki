@@ -41,5 +41,3 @@
    - Send a POST request to `https://playid.org/info` with the `Bearer` header ("Authorization" = "Bearer TOKEN"), use `token` from the previous step
    - Receive JSON with user info
    - If needed, validate the JWT signature (`id_token` property of `TokenResponse`)
-
-To change the app icon, repeat Step 4 add `icon` field with base64 encoded image (PNG).
