@@ -1,3 +1,4 @@
+### Setup steps for Unity plugin
 1. Install the plugin using Unity Package Manager
 2. Create a new developer account and setup a new app
    - Open `AppSettings` (Scriptable Object) from the asset root folder
@@ -20,3 +21,22 @@
    - For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` as your `Redirect URI Scheme`, then enable `InternetClient` in `Capabilities`.
    - For **Windows**: refer to [Settings for Windows](https://github.com/hippogamesunity/PlayID/wiki/Settings-for-Windows) section.
 8. Run `Examples` scene and test sign-in
+
+### Setup steps for websites
+1. Visit [https://playid.org/auth/dev?invoice=](https://playid.org/auth/dev?invoice=) (provide your invoice number if you have it, or leave empty)
+2. Sign in
+3. Save JSON output with your developer information, copy `SecretKey` and `ClientId`
+4. Setup your app
+   - Run any app for sending POST requests (for example, [reqbin.com](https://reqbin.com/post-online))
+   - Prepare a FORM with the following fields: `secret_key` (use your secret key), `client_id` (use your cliend ID), `name` (the name of your app), `redirect` (the list of whitelisted redirect URIs, comma separated), `leaderboards` (leaderbord IDs, comma separated, can be empty), `remote_config` (a string value, can be empty)
+   - `redirect` is a redirect URL from your website (for example, https://website.com/oauth/redirect), that will receive `state` and `token` with a GET request (it will be called like https://website.com/oauth/redirect?state=STATE&token=TOKEN)
+   - submit the form
+5. Authenticate users
+   - Redirect the user to 'https://playid.org/auth?client_id=CLIENT&state=STATE&device=DEVICE&redirect_uri=URI`, where `client_id` is your client ID, `state` is a random GUID (with the length of 32), `device` is the unique device hash (with the length of 32) and `redirect_uri` is the redirect URI from step 4
+   - After the user performs sign-in, it will be redirected to your website (`redirect_uri`)
+   - Get `state` and `token` from the redirect URI
+   - Validate `state` (it should be the same as in initial request)
+6. Request user info
+   - Send a POST request to 'https://playid.org/info` with the `Bearer` header ("Authorization" = "Bearer TOKEN"), use `token` from the previous step
+   - Receive JSON with user info
+   - If needed, validate the JWT signature (`id_token` property of `TokenResponse`)
