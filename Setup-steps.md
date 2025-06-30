@@ -37,6 +37,6 @@
    - Get `state` and `token` from the URI (`?state=STATE&token=TOKEN`)
    - Validate `state` (it should be the same as the one from the initial request)
 6. Request user info
-   - Send a POST request to 'https://playid.org/info` with the `Bearer` header ("Authorization" = "Bearer TOKEN"), use `token` from the previous step
+   - Send a POST request to `https://playid.org/info` with the `Bearer` header ("Authorization" = "Bearer TOKEN"), use `token` from the previous step
    - Receive JSON with user info
    - If needed, validate the JWT signature (`id_token` property of `TokenResponse`)
