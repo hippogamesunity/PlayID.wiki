@@ -33,7 +33,7 @@
    - submit the FORM
 5. Authenticate users
    - Redirect the user to `https://playid.org/auth?client_id=CLIENT&state=STATE&device=DEVICE&redirect_uri=URI`, where `client_id` is your client ID, `state` is a random GUID (with the length of 32), `device` is the unique device hash (with the length of 32) and `redirect_uri` is the `redirect` URI from the previous step
-   - After the user performs sign-in, it will be redirected to your website (`redirect_uri`)
+   - After the user performs sign-in, it will be redirected to your website with `redirect_uri`
    - Get `state` and `token` from the `redirect` URI
    - Validate `state` (it should be the same as in initial request)
 6. Request user info
