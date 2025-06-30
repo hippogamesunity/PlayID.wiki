@@ -40,4 +40,4 @@
 6. Request user info
    - Send a POST request to `https://playid.org/info` with the `Bearer` header ("Authorization" = "Bearer TOKEN"), use `token` from the previous step
    - Receive JSON with user info
-   - If needed, validate the JWT signature (`id_token` property of `TokenResponse`)
+   - If needed, validate the JWT signature (`id_token` property of `TokenResponse`), use [openid-configuration](https://playid.org/.well-known/openid-configuration)
