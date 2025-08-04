@@ -7,24 +7,25 @@
 **Play ID Authentication** is OAuth 2.0 web service for Unity. The main goal is to simplify user authentication to `1 call`, with no need to perform complicated setup for each platform. Just redirect users to [Play ID Sign-In](https://playid.org/auth) page where they can sign in with:
 * **Google**
 * **Apple**
-* **Facebook**
 * **X**
 * **Twitter**
 * **Telegram**
 * **Microsoft**
+* **Steam**
 * **VK**
 * **Discord**
+* **Facebook** ([under investigation](https://github.com/hippogamesunity/PlayID/issues/1))
 
 Your app will receive user data using **Deep Linking** (when possible) or with an additional web request.
 ### User data disclosure
-| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | VK | Discord |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
-| Username |  |  |  | ⬤ | ⬤ |  |  | ⬤ |
-| Email | ⬤ | ⬤ | ⬤ |  |  | ⬤ | ⬤ | ⬤ |
-| Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ | ◍ | ◍ |
-| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ | ◍ | ◍ |
-| ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |  |
+| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | Steam | VK | Discord |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
+| Username |  |  |  | ⬤ | ⬤ |  | ⬤ |  | ⬤ |
+| Email | ⬤ | ⬤ | ⬤ |  | @ | ⬤ | @ | ⬤ | ⬤ |
+| Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ |  | ◍ | ◍ |
+| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ |  | ◍ | ◍ |
+| ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |  |  |
 
 @ - `username` is returned instead of `email`
 
@@ -33,7 +34,7 @@ Your app will receive user data using **Deep Linking** (when possible) or with a
 ## Remote Config
 **Play ID Remote Config** provides your apps with remote configuration that can be requested on app start. Recommended format is JSON.
 - adjust game difficulty on fly
-- create events and challanges
+- create events and challenges
 - adjust service functions (for example, advertisement priority and intervals)
 
 Data size limit is 1024 bytes.
