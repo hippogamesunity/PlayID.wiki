@@ -18,10 +18,10 @@
 
 Your app will receive user data using **Deep Linking** (when possible) or with an additional web request.
 ### User data disclosure
-| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | Steam | VK | Discord |
+| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | Steam | Discord | VK  |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
-| Username |  |  |  | ⬤ | ⬤ |  | ⬤ |  | ⬤ |
+| Username |  |  |  | ⬤ | ⬤ |  | ⬤ | ⬤ |  |
 | Email | ⬤ | ⬤ | ⬤ |  | @ | ⬤ | @ | ⬤ | ⬤ |
 | Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ |  | ◍ | ◍ |
 | Refresh token | ◍ | ◍ | ◍ |  |  | ◍ |  | ◍ | ◍ |
