@@ -12,20 +12,21 @@
 * **Telegram**
 * **Microsoft**
 * **Steam**
-* **VK**
 * **Discord**
+* **Yandex**
+* **VK**
 * **Facebook** ([under investigation](https://github.com/hippogamesunity/PlayID/issues/1))
 
 Your app will receive user data using **Deep Linking** (when possible) or with an additional web request.
 ### User data disclosure
-| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | Steam | Discord | VK  |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
-| Username |  |  |  | ⬤ | ⬤ |  | ⬤ | ⬤ |  |
-| Email | ⬤ | ⬤ | ⬤ |  | @ | ⬤ | @ | ⬤ | ⬤ |
-| Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ |  | ◍ | ◍ |
-| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ |  | ◍ | ◍ |
-| ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |  |  |
+| Data / Platform | Google | Apple | Facebook | X (Twitter) | Telegram | Microsoft | Steam | Discord | Yandex | VK  |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Name | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ | ⬤ |
+| Username |  |  |  | ⬤ | ⬤ |  | ⬤ | ⬤ |  |  |
+| Email | ⬤ | ⬤ | ⬤ |  | @ | ⬤ | @ | ⬤ | ⬤ | ⬤ |
+| Access token | ◍ | ◍ | ◍ | ◍ |  | ◍ |  | ◍ | ◍ | ◍ |
+| Refresh token | ◍ | ◍ | ◍ |  |  | ◍ |  | ◍ | ◍ | ◍ |
+| ID token (JWT) | ⬤ | ⬤ | ⬤ |  |  | ⬤ |  |  |  | ? |
 
 @ - `username` is returned instead of `email`
 
