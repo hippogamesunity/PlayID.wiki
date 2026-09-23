@@ -9,7 +9,8 @@
 **Play ID** collects user data to create user profiles and provide cross-platform sign for apps.
 
 ### Data Sharing
-**Play ID** does not share user data with third parties.
+**Play ID** does not share user data with third parties without explicit user consent.
+When a user signs in to a third-party application using Play ID, his game profile becomes accessible to that application.
 
 ### Data Storage & Protection
 User data is stored on our servers and is encrypted in transit.
