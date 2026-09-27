@@ -50,6 +50,8 @@ We employ modern, industry-standard security measures to safeguard your informat
 
 We keep your account mapping and linked game data active only as long as your Play ID account exists.
 
-*   **User-Initiated Deletion:** Players have full control over their data. You can completely and permanently delete your account at any time by visiting our dedicated authentication portal:  
-    👉 **https://playid.org**
+*   **Account Deletion Rights:** Players have full control over their personal data and can request the permanent deletion of their account at any time.
+*   **How to Delete Your Account:** To initiate deletion, visit our dedicated secure deletion page:  
+    👉 **https://playid.org/auth/delete**  
+    On this page, you will be prompted to authenticate using the same third-party identity provider (e.g., Google) associated with the account you wish to remove. This authentication acts as secure confirmation of your identity, and the deletion will be processed immediately upon sign-in.
 *   **Consequences of Deletion:** Executing an account deletion will result in the immediate and irreversible destruction of your Play ID account. This includes removing your Google account linkage and wiping all associated cross-platform cloud saves, leaderboard entries, unlockable achievements, and custom configurations across all connected games.
