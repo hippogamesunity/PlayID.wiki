@@ -1,5 +1,3 @@
-# Privacy Policy
-
 **Effective Date: September 28, 2026**
 
 Play ID ("we," "our," or "us") provides a unified identity federation and backend service for game developers using the Unity engine. This Privacy Policy explains how we collect, use, store, share, and protect user data when players authenticate through the Play ID ecosystem using third-party OAuth and Identity Providers (including Google, Apple, Telegram, Discord, Steam, and others).
