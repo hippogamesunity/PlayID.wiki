@@ -1,5 +1,3 @@
-# Terms of Use
-
 **Effective Date: September 28, 2026**
 
 These Terms of Use regulate the relationship between "us" (Play ID, developed by Hippo Games) and end "users" (players and application users).
